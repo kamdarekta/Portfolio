@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StageSection from "../../components/StageSection.astro";
+import { stageOrder, stageLabels } from "../../content.config";
+
+const allSkills = await getCollection("skills");
+
+const stagesWithSkills = stageOrder
+  .map((stage) => ({
+    stage,
+    label: stageLabels[stage],
+    skills: allSkills
+      .filter((s) => s.data.stage === stage)
+      .sort((a, b) => a.data.order - b.data.order),
+  }))
+  .filter((group) => group.skills.length > 0);
+---
+
+<BaseLayout
+  title="Skills"
+  description="Free, downloadable Claude Agent Skills for every stage of the product management lifecycle."
+>
+  <section>
+    <div class="container">
+      <p class="tag">Skills Library</p>
+      <h1>PM Skills for Claude</h1>
+      <p class="muted">
+        Real Claude Agent Skills, organized by where they help in the product lifecycle. Download
+        one, drop it into Claude Code or the Claude app, and get guided help on that specific job
+        — not generic advice.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-wide">
+      {stagesWithSkills.map((group) => <StageSection label={group.label} skills={group.skills} />)}
+    </div>
+  </section>
+</BaseLayout>

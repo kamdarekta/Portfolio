@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { caseStudies } from "../../data/profile";
+
+const entry = caseStudies.find((c) => c.slug === "extra")!;
+---
+
+<BaseLayout title={entry.title} description={`Case study: ${entry.title} (${entry.year})`}>
+  <section>
+    <div class="container">
+      <p class="tag muted">Coming soon</p>
+      <h1>{entry.title}</h1>
+      <p class="muted">{entry.year}</p>
+      <p>
+        The full write-up for this case study — problem, approach, and outcomes — is still being
+        drafted. Check back soon, or <a href="/contact">get in touch</a> if you'd like to hear about
+        it directly.
+      </p>
+      <a class="btn btn-secondary" href="/work">&larr; Back to Work</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,17 +1,86 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { hero, about } from "../data/profile";
 
+const previewCards = [
+  {
+    href: "/work",
+    label: "Work",
+    description: "15+ years of product leadership across MINDBODY, ADP, TCS, and more.",
+  },
+  {
+    href: "/projects",
+    label: "AI Escapades",
+    description: "Personal tools I've built to put AI to work in my own day-to-day.",
+  },
+  {
+    href: "/skills",
+    label: "Skills Library",
+    description: "Free, downloadable Claude Agent Skills for every stage of the PM lifecycle.",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home" description={hero.tagline}>
+  <section class="hero">
+    <div class="container">
+      <p class="tag">{hero.title}</p>
+      <h1>{hero.name}</h1>
+      <p class="hero-tagline">{hero.tagline}</p>
+      <p class="about-summary muted">{about.summary}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/skills">Browse the Skills Library</a>
+        <a class="btn btn-secondary" href="/contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="previews">
+    <div class="container-wide card-grid">
+      {
+        previewCards.map((card) => (
+          <a class="card preview-card" href={card.href}>
+            <h3>{card.label}</h3>
+            <p class="muted">{card.description}</p>
+            <span class="preview-link">Explore &rarr;</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-tagline {
+    font-size: 1.15rem;
+    max-width: 42ch;
+  }
+
+  .about-summary {
+    max-width: 60ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .preview-card {
+    display: block;
+    color: var(--color-text);
+    transition: border-color 0.15s ease;
+  }
+
+  .preview-card:hover {
+    text-decoration: none;
+    border-color: var(--color-accent);
+  }
+
+  .preview-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+</style>

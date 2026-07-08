@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  skill: CollectionEntry<"skills">;
+}
+
+const { skill } = Astro.props;
+const { title, oneLiner, status, downloadFile } = skill.data;
+const isAvailable = status === "available";
+---
+
+<div class="card skill-card">
+  <div class="skill-header">
+    <h3><a href={`/skills/${skill.id}`}>{title}</a></h3>
+    <span class={`tag ${isAvailable ? "" : "muted"}`}>
+      {isAvailable ? "Available" : "Coming soon"}
+    </span>
+  </div>
+  <p class="muted">{oneLiner}</p>
+  {
+    isAvailable ? (
+      <a class="btn btn-primary" href={`/downloads/${downloadFile}`} download>
+        Download skill
+      </a>
+    ) : (
+      <span class="btn btn-secondary" aria-disabled="true">
+        Download skill
+      </span>
+    )
+  }
+</div>
+
+<style>
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .skill-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .skill-header h3 {
+    margin: 0;
+  }
+
+  .skill-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+</style>

@@ -7,8 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/build-skill-zips.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "build:zips": "node scripts/build-skill-zips.mjs",
     "astro": "astro"
   },
   "dependencies": {

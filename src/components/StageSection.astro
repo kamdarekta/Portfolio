@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SkillCard from "./SkillCard.astro";
+
+interface Props {
+  label: string;
+  skills: CollectionEntry<"skills">[];
+}
+
+const { label, skills } = Astro.props;
+---
+
+<div class="stage-section">
+  <h2>{label}</h2>
+  <div class="card-grid">
+    {skills.map((skill) => <SkillCard skill={skill} />)}
+  </div>
+</div>
+
+<style>
+  .stage-section {
+    margin-bottom: var(--space-lg);
+  }
+
+  .stage-section:last-child {
+    margin-bottom: 0;
+  }
+</style>
