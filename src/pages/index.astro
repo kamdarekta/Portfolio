@@ -1,86 +1,602 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { hero, about } from "../data/profile";
-
-const previewCards = [
-  {
-    href: "/work",
-    label: "Work",
-    description: "15+ years of product leadership across MINDBODY, ADP, TCS, and more.",
-  },
-  {
-    href: "/projects",
-    label: "AI Escapades",
-    description: "Personal tools I've built to put AI to work in my own day-to-day.",
-  },
-  {
-    href: "/skills",
-    label: "Skills Library",
-    description: "Free, downloadable Claude Agent Skills for every stage of the PM lifecycle.",
-  },
-];
+import Corners from "../components/Corners.astro";
+import Footer from "../components/Footer.astro";
+import { hero, pillars, stats, experience, degrees, executiveEducation, awards, libraryTeasers, beyondRoadmap } from "../data/profile";
+import { labProjects } from "../data/lab";
 ---
 
-<BaseLayout title="Home" description={hero.tagline}>
+<BaseLayout
+  title="Home"
+  description="Ekta Kamdar — Product management leader turning ambiguous problems into products people love."
+>
+  <!-- ===== steel hero ===== -->
   <section class="hero">
-    <div class="container">
-      <p class="tag">{hero.title}</p>
-      <h1>{hero.name}</h1>
-      <p class="hero-tagline">{hero.tagline}</p>
-      <p class="about-summary muted">{about.summary}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/skills">Browse the Skills Library</a>
-        <a class="btn btn-secondary" href="/contact">Get in touch</a>
+    <div class="wrap hero-inner">
+      <div class="grid-collapse hero-grid">
+        <div>
+          <div class="kick hero-kick">{hero.kicker}</div>
+          <h1 class="disp hero-headline">
+            {hero.headline[0]}<br />{hero.headline[1]}<br />{hero.headline[2]}
+          </h1>
+          <div class="hero-actions">
+            <a href="#lab" class="btn btn-primary hero-btn-primary">See the AI Lab</a>
+            <a href={hero.cv} download class="btn btn-secondary hero-btn-secondary">Download CV ↓</a>
+          </div>
+        </div>
+        <figure class="blueprint hero-figure">
+          <img src={hero.headshot} alt={hero.name} />
+          <Corners />
+        </figure>
+      </div>
+    </div>
+    <div class="pillars-band">
+      <div class="wrap">
+        <div class="grid-collapse pillars-grid">
+          {
+            pillars.map((pillar, i) => (
+              <div class={`pillar ${i < pillars.length - 1 ? "pillar-border" : ""}`}>
+                <div class="pillar-title">
+                  {pillar.title[0]}
+                  <br />
+                  {pillar.title[1]}
+                </div>
+                <div class="pillar-body">{pillar.body}</div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="previews">
-    <div class="container-wide card-grid">
+  <!-- ===== stats ===== -->
+  <section class="wrap stats-section">
+    <div class="grid-collapse stats-grid">
       {
-        previewCards.map((card) => (
-          <a class="card preview-card" href={card.href}>
-            <h3>{card.label}</h3>
-            <p class="muted">{card.description}</p>
-            <span class="preview-link">Explore &rarr;</span>
-          </a>
+        stats.map((stat) => (
+          <div>
+            <div class="disp stat-value">{stat.value}</div>
+            <div class="stat-label">{stat.label}</div>
+          </div>
         ))
       }
     </div>
   </section>
+
+  <!-- ===== experience ===== -->
+  <section id="work" class="wrap experience-section">
+    <div class="section-head">
+      <h2 class="disp section-title-lg">Experience</h2>
+      <span class="kick">Career</span>
+    </div>
+    <hr class="crule" />
+    <div class="experience-list">
+      {
+        experience.map((entry, i) => (
+          <div class={`grid-collapse experience-row ${i === experience.length - 1 ? "experience-row-last" : ""}`}>
+            <div class="disp experience-number">{entry.number}</div>
+            <div>
+              <div class="experience-role">{entry.role}</div>
+              <div class="experience-meta">{entry.company} · {entry.period}</div>
+            </div>
+            <div class="experience-summary">{entry.summary}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ===== education & awards ===== -->
+  <section class="wrap credentials-section">
+    <div class="grid-collapse credentials-grid">
+      <div>
+        <div class="section-head">
+          <h2 class="disp section-title-md">Education</h2>
+          <span class="kick">Foundations</span>
+        </div>
+        <hr class="crule" />
+        <div class="kick sub-kick">Degrees</div>
+        <div class="entry-list">
+          {
+            degrees.map((entry) => (
+              <div class="entry-row">
+                <div class="entry-title">{entry.title}</div>
+                <div class="entry-institution">{entry.institution}</div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="kick sub-kick sub-kick-spaced">Executive education</div>
+        <div class="entry-list">
+          {
+            executiveEducation.map((entry) => (
+              <div class="entry-row">
+                <div class="entry-title">{entry.title}</div>
+                <div class="entry-institution">{entry.institution}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <h2 class="disp section-title-md">Awards &amp; patent</h2>
+          <span class="kick">Recognition</span>
+        </div>
+        <hr class="crule" />
+        <div class="entry-list">
+          {
+            awards.map((entry) => (
+              <div class="entry-row">
+                <div class="entry-title">{entry.title}</div>
+                <div class="entry-institution">{entry.institution}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI lab ===== -->
+  <section id="lab" class="wrap lab-section">
+    <div class="section-head">
+      <h2 class="disp section-title-lg">The AI lab</h2>
+      <span class="kick">Building in public</span>
+    </div>
+    <hr class="crule" />
+    <p class="lab-intro">
+      A product leader who still ships. Three prototypes I build to pressure-test where AI genuinely changes product
+      work — click any to go deeper.
+    </p>
+    <div class="grid-collapse lab-grid">
+      {
+        labProjects.map((project) => (
+          <div class="blueprint lab-card">
+            <Corners />
+            <span class={`tag ${project.status === "Live" ? "tag-accent" : "tag-outline"}`}>{project.status}</span>
+            <h3 class="disp lab-card-title">{project.title}</h3>
+            <p class="lab-card-blurb">{project.cardBlurb}</p>
+            <div class="lab-card-links">
+              <a href={`/lab/${project.slug}`} class="link">View project →</a>
+              <a href="https://github.com/ektakamdar" target="_blank" class="link">Git ↗</a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ===== library teaser ===== -->
+  <section class="wrap library-section">
+    <div class="blueprint library-frame">
+      <Corners />
+      <div class="grid-collapse library-grid">
+        <div class="library-copy">
+          <span class="kick">Free resource</span>
+          <h2 class="disp library-title">The PM prompt library</h2>
+          <p class="library-body">
+            The way I actually work, packaged and free — templates, Claude skills, and the prompts I run daily for
+            product managers.
+          </p>
+          <a href="/prompt-library" class="btn btn-primary">Open the full library →</a>
+        </div>
+        <div class="library-links">
+          {
+            libraryTeasers.map((label) => (
+              <a href="/prompt-library" class="library-link-row">
+                <span class="library-link-label">{label}</span>
+                <span class="link">Open ↗</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== beyond the roadmap ===== -->
+  <section class="wrap beyond-section">
+    <div class="grid-collapse beyond-grid">
+      <div>
+        <span class="kick">{beyondRoadmap.teaching.kicker}</span>
+        <h3 class="disp beyond-title">{beyondRoadmap.teaching.title}</h3>
+        <p class="beyond-body" set:html={beyondRoadmap.teaching.bodyHtml} />
+      </div>
+      <div>
+        <span class="kick">{beyondRoadmap.offClock.kicker}</span>
+        <h3 class="disp beyond-title">{beyondRoadmap.offClock.title}</h3>
+        <p class="beyond-body" set:html={beyondRoadmap.offClock.bodyHtml} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== contact ===== -->
+  <div id="contact" style="scroll-margin-top:66px;">
+    <Footer
+      headingSize="48px"
+      primaryCta={{ label: "Connect on LinkedIn ↗", href: hero.linkedin, external: true }}
+      secondaryCta={{ label: "Download CV ↓", href: hero.cv }}
+      barRight={hero.location}
+    >
+      <Fragment slot="heading">Let's build something<br />that lasts.</Fragment>
+      <Fragment slot="subheading">Open to senior product leadership roles and select advisory work.</Fragment>
+    </Footer>
+  </div>
 </BaseLayout>
 
 <style>
-  .hero-tagline {
-    font-size: 1.15rem;
-    max-width: 42ch;
+  .hero {
+    background: var(--color-accent-900);
+    color: var(--color-bg);
   }
 
-  .about-summary {
-    max-width: 60ch;
+  .hero-inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .hero-kick {
+    color: color-mix(in srgb, var(--color-bg) 65%, transparent);
+    margin-bottom: 24px;
+  }
+
+  .hero-headline {
+    font-size: 92px;
+    line-height: 0.94;
+    color: var(--color-bg);
   }
 
   .hero-actions {
     display: flex;
-    gap: var(--space-sm);
-    margin-top: var(--space-md);
+    gap: 12px;
     flex-wrap: wrap;
+    margin-top: 36px;
   }
 
-  .preview-card {
-    display: block;
-    color: var(--color-text);
-    transition: border-color 0.15s ease;
+  .hero-btn-primary {
+    background: var(--color-bg);
+    color: var(--color-accent-900);
+    border-color: var(--color-bg);
   }
 
-  .preview-card:hover {
-    text-decoration: none;
-    border-color: var(--color-accent);
+  .hero-btn-secondary {
+    color: var(--color-bg);
+    border-color: color-mix(in srgb, var(--color-bg) 40%, transparent);
   }
 
-  .preview-link {
+  .hero-figure {
+    margin: 0 0 6px;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-color: color-mix(in srgb, var(--color-bg) 30%, transparent);
+    color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .hero-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pillars-band {
+    border-top: 1px solid color-mix(in srgb, var(--color-bg) 22%, transparent);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .pillar {
+    padding: 22px 48px;
+  }
+
+  .pillar:first-child {
+    padding-left: 0;
+  }
+
+  .pillar:last-child {
+    padding-right: 0;
+  }
+
+  .pillar-border {
+    border-right: 1px solid color-mix(in srgb, var(--color-bg) 22%, transparent);
+  }
+
+  .pillar-title {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 20px;
+    color: var(--color-bg);
+    line-height: 1.05;
+  }
+
+  .pillar-body {
+    color: color-mix(in srgb, var(--color-bg) 60%, transparent);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .stats-section {
+    padding-top: 60px;
+    padding-bottom: 12px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  .stat-value {
+    font-size: 60px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+    margin-top: 6px;
+  }
+
+  .experience-section {
+    padding-top: 40px;
+    padding-bottom: 8px;
+    scroll-margin-top: 80px;
+  }
+
+  .section-title-lg {
+    font-size: 40px;
+  }
+
+  .section-title-md {
+    font-size: 34px;
+  }
+
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .experience-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 1.2fr;
+    gap: 28px;
+    padding: 26px 0;
+    border-top: 1px solid var(--color-divider);
+    align-items: baseline;
+  }
+
+  .experience-row-last {
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .experience-number {
+    font-size: 30px;
     color: var(--color-accent);
-    font-weight: 600;
-    font-size: 0.9rem;
+  }
+
+  .experience-role {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .experience-meta {
+    color: color-mix(in srgb, var(--color-text) 60%, transparent);
+    font-size: 14px;
+  }
+
+  .experience-summary {
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .credentials-section {
+    padding-top: 48px;
+    padding-bottom: 8px;
+  }
+
+  .credentials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .sub-kick {
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+    margin-bottom: 2px;
+  }
+
+  .sub-kick-spaced {
+    margin: 20px 0 2px;
+  }
+
+  .entry-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .entry-row {
+    padding: 16px 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .entry-row:last-child {
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .entry-title {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .entry-institution {
+    color: color-mix(in srgb, var(--color-text) 62%, transparent);
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  .lab-section {
+    padding-top: 48px;
+    padding-bottom: 8px;
+    scroll-margin-top: 80px;
+  }
+
+  .lab-intro {
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    font-size: 16px;
+    max-width: 66ch;
+    margin: 0 0 24px;
+  }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .lab-card {
+    padding: 24px;
+  }
+
+  .lab-card-title {
+    font-size: 24px;
+    margin: 14px 0 8px;
+  }
+
+  .lab-card-blurb {
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+  }
+
+  .lab-card-links {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .library-section {
+    padding-top: 48px;
+    padding-bottom: 8px;
+  }
+
+  .library-frame {
+    padding: 0;
+  }
+
+  .library-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .library-copy {
+    padding: 40px;
+    border-right: 1px solid var(--color-divider);
+  }
+
+  .library-title {
+    font-size: 34px;
+    margin: 12px 0 10px;
+  }
+
+  .library-body {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    max-width: 46ch;
+  }
+
+  .library-links {
+    padding: 28px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .library-link-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .library-link-row:last-child {
+    border-bottom: none;
+  }
+
+  .library-link-label {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+
+  .beyond-section {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .beyond-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    border-top: 1px solid var(--color-divider);
+    padding-top: 40px;
+  }
+
+  .beyond-title {
+    font-size: 26px;
+    margin: 12px 0 8px;
+  }
+
+  .beyond-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    max-width: 44ch;
+  }
+
+  @media (max-width: 900px) {
+    .hero-headline {
+      font-size: 56px;
+    }
+
+    .pillar,
+    .pillar:first-child,
+    .pillar:last-child {
+      padding: 22px 0;
+      border-right: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-bg) 22%, transparent);
+    }
+
+    .library-copy {
+      border-right: none;
+      border-bottom: 1px solid var(--color-divider);
+    }
   }
 </style>

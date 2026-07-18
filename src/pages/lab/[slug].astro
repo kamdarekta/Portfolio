@@ -1,0 +1,334 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Corners from "../../components/Corners.astro";
+import Footer from "../../components/Footer.astro";
+import { labProjects, getNextLabProject } from "../../data/lab";
+import { hero } from "../../data/profile";
+
+export function getStaticPaths() {
+  return labProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const next = getNextLabProject(project.slug);
+---
+
+<BaseLayout title={project.title} description={project.headline}>
+  <!-- hero -->
+  <section class="header-band">
+    <div class="wrap-narrow header-inner">
+      <a href="/#lab" class="back-link">← AI Lab</a>
+      <div class="hero-meta-row">
+        <span class={`tag ${project.status === "Live" ? "tag-accent" : "tag-outline"} hero-tag`}>{project.status}</span>
+        <span class="kick hero-kick">{project.metaKicker}</span>
+      </div>
+      <h1 class="disp hero-title">{project.title}</h1>
+      <p class="hero-headline">{project.headline}</p>
+      <div class="hero-actions">
+        <a
+          href={project.primaryCta.href}
+          target={project.primaryCta.external ? "_blank" : undefined}
+          class="btn btn-primary hero-btn-primary"
+        >
+          {project.primaryCta.label}
+        </a>
+        <a href="/contact" class="btn btn-secondary hero-btn-secondary">Ask me about it</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- meta strip -->
+  <section class="wrap-narrow meta-section">
+    <div class="grid-collapse meta-grid">
+      {
+        project.meta.map((item: { label: string; value: string }) => (
+          <div>
+            <div class="kick">{item.label}</div>
+            <div class="meta-value">{item.value}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- overview -->
+  <section class="wrap-narrow overview-section">
+    <div class="grid-collapse overview-grid">
+      <div>
+        <span class="kick">{project.problem.kicker}</span>
+        <h2 class="disp overview-title">{project.problem.title}</h2>
+      </div>
+      <div class="overview-body">
+        {project.problem.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- approach -->
+  <section class="wrap-narrow moves-section">
+    <span class="kick">How it works</span>
+    <h2 class="disp moves-title">Three moves</h2>
+    <div class="grid-collapse moves-grid">
+      {
+        project.moves.map((move: { number: string; title: string; body: string }) => (
+          <div class="blueprint move-card">
+            <Corners />
+            <div class="disp move-number">{move.number}</div>
+            <h3 class="disp move-title">{move.title}</h3>
+            <p class="move-body">{move.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- learnings -->
+  <section class="wrap-narrow learnings-section">
+    <span class="kick">What I learned</span>
+    <h2 class="disp learnings-title">Notes from building it</h2>
+    <div class="learnings-list">
+      {
+        project.learnings.map((learning: string, i: number) => (
+          <div class={`learning-row ${i === project.learnings.length - 1 ? "learning-row-last" : ""}`}>
+            <div class="disp learning-arrow">↗</div>
+            <p class="learning-body">{learning}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- next / prev -->
+  <section class="wrap-narrow nav-section">
+    <div class="grid-collapse nav-grid">
+      <a href="/#lab" class="blueprint nav-card">
+        <Corners />
+        <span class="kick">Back to</span>
+        <div class="nav-card-title">The AI Lab</div>
+      </a>
+      <a href={`/lab/${next.slug}`} class="blueprint nav-card">
+        <Corners />
+        <span class="kick">Next project →</span>
+        <div class="nav-card-title">{next.title}</div>
+      </a>
+    </div>
+  </section>
+
+  <Footer barRight={project.title} />
+</BaseLayout>
+
+<style>
+  .header-band {
+    background: var(--color-accent-900);
+    color: var(--color-bg);
+  }
+
+  .header-inner {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+
+  .back-link {
+    color: color-mix(in srgb, var(--color-bg) 65%, transparent);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 13px;
+  }
+
+  .hero-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0 16px;
+  }
+
+  .hero-tag {
+    color: var(--color-bg);
+    border-color: color-mix(in srgb, var(--color-bg) 45%, transparent);
+  }
+
+  .hero-kick {
+    color: color-mix(in srgb, var(--color-bg) 65%, transparent);
+  }
+
+  .hero-title {
+    font-size: 76px;
+    line-height: 0.95;
+    color: var(--color-bg);
+  }
+
+  .hero-headline {
+    color: color-mix(in srgb, var(--color-bg) 75%, transparent);
+    font-size: 20px;
+    line-height: 1.55;
+    max-width: 52ch;
+    margin: 20px 0 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-btn-primary {
+    background: var(--color-bg);
+    color: var(--color-accent-900);
+    border-color: var(--color-bg);
+  }
+
+  .hero-btn-secondary {
+    color: var(--color-bg);
+    border-color: color-mix(in srgb, var(--color-bg) 40%, transparent);
+  }
+
+  .meta-section {
+    padding-top: 40px;
+    padding-bottom: 8px;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    border-bottom: 1px solid var(--color-divider);
+    padding-bottom: 28px;
+  }
+
+  .meta-value {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .overview-section {
+    padding-top: 44px;
+    padding-bottom: 8px;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 48px;
+  }
+
+  .overview-title {
+    font-size: 34px;
+    margin: 12px 0 0;
+  }
+
+  .overview-body {
+    font-size: 17px;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  }
+
+  .overview-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .moves-section {
+    padding-top: 48px;
+    padding-bottom: 8px;
+  }
+
+  .moves-title {
+    font-size: 34px;
+    margin: 12px 0 20px;
+  }
+
+  .moves-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .move-card {
+    padding: 26px;
+  }
+
+  .move-number {
+    font-size: 26px;
+    color: var(--color-accent);
+  }
+
+  .move-title {
+    font-size: 20px;
+    margin: 12px 0 8px;
+  }
+
+  .move-body {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  }
+
+  .learnings-section {
+    padding-top: 48px;
+    padding-bottom: 8px;
+  }
+
+  .learnings-title {
+    font-size: 34px;
+    margin: 12px 0 16px;
+  }
+
+  .learnings-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .learning-row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .learning-row-last {
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .learning-arrow {
+    font-size: 20px;
+    color: var(--color-accent);
+  }
+
+  .learning-body {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  }
+
+  .nav-section {
+    padding-top: 44px;
+    padding-bottom: 56px;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .nav-card {
+    padding: 24px;
+    display: block;
+  }
+
+  .nav-card-title {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+</style>

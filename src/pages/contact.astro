@@ -1,18 +1,253 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { contact } from "../data/profile";
+import Corners from "../components/Corners.astro";
+import Footer from "../components/Footer.astro";
+import { hero } from "../data/profile";
+
+const channels = [
+  {
+    kicker: "Primary",
+    title: "LinkedIn",
+    body: "Connect & message — linkedin.com/in/ektakamdar",
+    href: hero.linkedin,
+    external: true,
+    withArrow: true,
+  },
+  {
+    kicker: "Email",
+    title: "On request",
+    body: "Share your address via LinkedIn and I'll reply directly.",
+  },
+  {
+    kicker: "Based in",
+    title: "Pune, India",
+    body: "Working across IST · open to remote & relocation.",
+  },
+  {
+    kicker: "Off the clock",
+    title: "Shadows Galore",
+    body: "Travel photography & films — shadowsgalore.com",
+    href: hero.shadowsGalore,
+    external: true,
+    withArrow: true,
+  },
+];
 ---
 
-<BaseLayout title="Contact" description="Get in touch with Ekta Kamdar.">
-  <section>
-    <div class="container">
-      <p class="tag">Contact</p>
-      <h1>Let's talk</h1>
-      <p class="muted">
-        The fastest way to reach me is email. I'd love to hear from you — whether it's about
-        product work, one of the skills in the library, or something you've built with AI.
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Ekta Kamdar — open to senior product leadership roles and select advisory work."
+>
+  <!-- header -->
+  <section class="header-band">
+    <div class="wrap-narrow header-inner">
+      <a href="/" class="back-link">← Back to home</a>
+      <div class="kick header-kick">Get in touch</div>
+      <h1 class="disp header-title">Let's build something that lasts.</h1>
+      <p class="header-body">
+        Open to senior product leadership roles and select advisory work. The fastest way to reach me is LinkedIn —
+        I read everything that comes through.
       </p>
-      <a class="btn btn-primary" href={`mailto:${contact.email}`}>{contact.email}</a>
     </div>
   </section>
+
+  <!-- channels -->
+  <section class="wrap-narrow channels-section">
+    <div class="section-head">
+      <h2 class="disp section-title-md">Reach me</h2>
+      <span class="kick">Channels</span>
+    </div>
+    <hr class="crule" />
+    <div class="grid-collapse channels-grid">
+      {
+        channels.map((channel) =>
+          channel.href ? (
+            <a href={channel.href} target={channel.external ? "_blank" : undefined} class="blueprint chan channel-card">
+              <Corners />
+              <div class="kick">{channel.kicker}</div>
+              <div class="channel-title">{channel.title}</div>
+              <div class="channel-body">
+                {channel.body} {channel.withArrow && <span class="link">↗</span>}
+              </div>
+            </a>
+          ) : (
+            <div class="blueprint channel-card">
+              <Corners />
+              <div class="kick">{channel.kicker}</div>
+              <div class="channel-title">{channel.title}</div>
+              <div class="channel-body">{channel.body}</div>
+            </div>
+          ),
+        )
+      }
+    </div>
+  </section>
+
+  <!-- CV + intent -->
+  <section class="wrap-narrow cv-section">
+    <div class="blueprint cv-frame">
+      <Corners />
+      <div class="grid-collapse cv-grid">
+        <div class="cv-copy">
+          <span class="kick">The short version</span>
+          <h3 class="disp cv-title">Prefer the CV?</h3>
+          <p class="cv-body">
+            Twenty years of product leadership across energy, edtech, wellness and HCM — the full record in one
+            document.
+          </p>
+          <a href={hero.cv} download class="btn btn-primary">Download CV ↓</a>
+        </div>
+        <div class="cv-fit">
+          <span class="kick">Best fit for</span>
+          <ul class="cv-fit-list">
+            <li>VP / Senior Director of Product roles</li>
+            <li>AI-native product transformation</li>
+            <li>Advisory &amp; PM mentoring engagements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <div class="footer-spacer">
+    <Footer
+      headingSize="32px"
+      primaryCta={{ label: "Connect on LinkedIn ↗", href: hero.linkedin, external: true }}
+      barRight={hero.location}
+    >
+      <Fragment slot="heading">Say hello →</Fragment>
+    </Footer>
+  </div>
 </BaseLayout>
+
+<style>
+  .header-band {
+    background: var(--color-accent-900);
+    color: var(--color-bg);
+  }
+
+  .header-inner {
+    padding-top: 56px;
+    padding-bottom: 52px;
+  }
+
+  .back-link {
+    color: color-mix(in srgb, var(--color-bg) 65%, transparent);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 13px;
+  }
+
+  .header-kick {
+    color: color-mix(in srgb, var(--color-bg) 65%, transparent);
+    margin: 22px 0 16px;
+  }
+
+  .header-title {
+    font-size: 72px;
+    line-height: 0.96;
+    color: var(--color-bg);
+    max-width: 16ch;
+  }
+
+  .header-body {
+    color: color-mix(in srgb, var(--color-bg) 72%, transparent);
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 58ch;
+    margin: 22px 0 0;
+  }
+
+  .channels-section {
+    padding-top: 44px;
+    padding-bottom: 8px;
+  }
+
+  .section-title-md {
+    font-size: 34px;
+  }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .channel-card {
+    padding: 24px 26px;
+    display: block;
+  }
+
+  .channel-title {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+  }
+
+  .channel-body {
+    font-size: 14px;
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  }
+
+  .cv-section {
+    padding-top: 40px;
+    padding-bottom: 8px;
+  }
+
+  .cv-frame {
+    padding: 0;
+  }
+
+  .cv-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 0;
+  }
+
+  .cv-copy {
+    padding: 36px 40px;
+    border-right: 1px solid var(--color-divider);
+  }
+
+  .cv-title {
+    font-size: 28px;
+    margin: 12px 0 10px;
+  }
+
+  .cv-body {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+    max-width: 46ch;
+  }
+
+  .cv-fit {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cv-fit-list {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  }
+
+  .footer-spacer {
+    margin-top: 52px;
+  }
+
+  @media (max-width: 900px) {
+    .cv-copy {
+      border-right: none;
+      border-bottom: 1px solid var(--color-divider);
+    }
+  }
+</style>

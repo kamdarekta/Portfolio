@@ -22,31 +22,4 @@ const skills = defineCollection({
   }),
 });
 
-const projects = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
-  schema: z.object({
-    title: z.string(),
-    oneLiner: z.string(),
-    techStack: z.array(z.string()),
-    status: z.enum(["shipped", "experimenting"]),
-    dateBuilt: z.string(),
-    links: z
-      .object({
-        repo: z.string().url().optional(),
-        demo: z.string().url().optional(),
-      })
-      .optional(),
-  }),
-});
-
-export const collections = { skills, projects };
-export const stageOrder = stages;
-
-export const stageLabels: Record<(typeof stages)[number], string> = {
-  discovery: "Discovery",
-  "definition-strategy": "Definition & Strategy",
-  "planning-prioritization": "Planning & Prioritization",
-  "build-execution": "Build & Execution",
-  "launch-gtm": "Launch & GTM",
-  "growth-iteration": "Growth & Iteration",
-};
+export const collections = { skills };

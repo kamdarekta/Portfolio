@@ -1,103 +1,64 @@
 ---
 const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/projects", label: "AI Escapades" },
-  { href: "/skills", label: "Skills" },
+  { href: "/#work", label: "Work" },
+  { href: "/#lab", label: "AI Lab" },
+  { href: "/prompt-library", label: "Prompt Library" },
   { href: "/contact", label: "Contact" },
 ];
 
 const currentPath = Astro.url.pathname;
 
 function isActive(href: string) {
-  if (href === "/") return currentPath === "/";
-  return currentPath.startsWith(href);
+  const base = href.split("#")[0] || "/";
+  if (base === "/") return currentPath === "/" && !href.includes("#");
+  return currentPath.startsWith(base);
 }
 ---
 
-<header class="site-header">
-  <div class="container-wide header-inner">
+<nav class="site-nav">
+  <div class="wrap nav-inner">
     <a href="/" class="brand">Ekta Kamdar</a>
-    <nav aria-label="Main navigation">
-      <ul>
-        {
-          navItems.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <div class="navlinks">
+      {
+        navItems.map((item) => (
+          <a href={item.href} class="navlink" aria-current={isActive(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
   </div>
-</header>
+</nav>
 
 <style>
-  .site-header {
+  .site-nav {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: rgba(250, 250, 249, 0.9);
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-divider);
   }
 
-  .header-inner {
+  .nav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: var(--space-sm);
-    padding-bottom: var(--space-sm);
+    height: 66px;
   }
 
   .brand {
     font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 20px;
     color: var(--color-text);
   }
 
-  .brand:hover {
-    text-decoration: none;
-    color: var(--color-accent);
-  }
-
-  nav ul {
+  .navlinks {
     display: flex;
-    gap: var(--space-md);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-  }
-
-  nav a {
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    font-weight: 500;
-  }
-
-  nav a:hover {
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-
-  nav a[aria-current="page"] {
-    color: var(--color-text);
-    font-weight: 600;
-  }
-
-  @media (max-width: 640px) {
-    .header-inner {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-xs);
-    }
-
-    nav ul {
-      gap: var(--space-sm);
-    }
+    align-items: center;
+    gap: 32px;
   }
 </style>
