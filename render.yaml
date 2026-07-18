@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: ekta-kamdar-portfolio
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: ./dist
