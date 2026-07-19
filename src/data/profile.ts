@@ -28,7 +28,7 @@ export const pillars = [
 export const stats = [
   { value: "20", label: "Years in product" },
   { value: "3×", label: "PM orgs built from zero" },
-  { value: "185+", label: "Countries served" },
+  { value: "200+", label: "People led org-wide" },
   { value: "$150M+", label: "Platform scale led" },
 ];
 
@@ -53,14 +53,14 @@ export const experience: ExperienceEntry[] = [
     role: "Director, PM",
     company: "Pluralsight",
     period: "2022 — 24",
-    summary: "Built the India product team and led mobile-first learning growth.",
+    summary: "Built the India product team and led mobile-first learning flywheel and content growth.",
   },
   {
     number: "03",
     role: "Senior Manager, PM",
     company: "Mindbody",
     period: "2020 — 22",
-    summary: "Led enterprise product for wellness SaaS with AI/ML-driven retention.",
+    summary: "Led enterprise product for strategic accounts in wellness SaaS with AI/ML-driven retention.",
   },
   {
     number: "04",
